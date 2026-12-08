@@ -1,0 +1,1 @@
+{"require":{"php":">=8.1","ext-pdo_sqlite":"*","flightphp/core":"^3.0"},"scripts":{"db":"php database/init.php","start":"php -S localhost:8080 -t public"}}
