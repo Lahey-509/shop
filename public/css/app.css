@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Charte graphique Shop (voir docs/charte-graphique.md)
+   Couleur principale : vert profond  #0B5D57
+   Couleur d'accent   : ambre foncé   #9A4A00
+   Police : pile système (aucun téléchargement, fonctionne hors ligne)
+   ========================================================================== */
+:root {
+  --shop-primary: #0b5d57;
+  --shop-primary-dark: #084843;
+  --shop-accent: #9a4a00;
+  --shop-bg: #f4f6f5;
+  --shop-text: #1f2933;
+  --shop-muted: #52606d;
+
+  /* On redéfinit les variables Bootstrap pour que tous ses composants prennent la charte */
+  --bs-primary: #0b5d57;
+  --bs-primary-rgb: 11, 93, 87;
+  --bs-link-color: #0b5d57;
+  --bs-link-color-rgb: 11, 93, 87;
+  --bs-link-hover-color: #084843;
+  --bs-body-bg: var(--shop-bg);
+  --bs-body-color: var(--shop-text);
+  --bs-secondary-color: var(--shop-muted);
+  --bs-body-font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body { background: var(--shop-bg); color: var(--shop-text); }
+.text-muted { color: var(--shop-muted) !important; }
+
+/* Barre de navigation */
+.app-nav { background: var(--shop-primary); }
+.app-nav .nav-link { color: #fff; }
+.app-nav .nav-link.active { font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
+.app-nav .navbar-brand { letter-spacing: .02em; }
+
+/* Boutons : 3 niveaux (principal plein, secondaire contour, danger) ; zone tactile >= 44 px */
+.btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.btn-sm { min-height: 44px; padding-left: .75rem; padding-right: .75rem; }
+.app-nav .btn-sm { min-height: 44px; }
+.btn-primary {
+  --bs-btn-bg: #0b5d57; --bs-btn-border-color: #0b5d57;
+  --bs-btn-hover-bg: #084843; --bs-btn-hover-border-color: #084843;
+  --bs-btn-active-bg: #063a36; --bs-btn-active-border-color: #063a36;
+  --bs-btn-disabled-bg: #0b5d57; --bs-btn-disabled-border-color: #0b5d57;
+}
+.btn-outline-primary {
+  --bs-btn-color: #0b5d57; --bs-btn-border-color: #0b5d57;
+  --bs-btn-hover-bg: #0b5d57; --bs-btn-hover-border-color: #0b5d57;
+  --bs-btn-active-bg: #0b5d57; --bs-btn-active-border-color: #0b5d57;
+}
+.btn-outline-danger { --bs-btn-color: #b02a37; --bs-btn-border-color: #b02a37; }
+.btn-danger { --bs-btn-bg: #b02a37; --bs-btn-border-color: #b02a37; --bs-btn-hover-bg: #8f1f2b; --bs-btn-hover-border-color: #8f1f2b; }
+.btn-outline-success { --bs-btn-color: #146c43; --bs-btn-border-color: #146c43; }
+
+/* Champs : cible tactile et focus bien visible (jamais supprimé) */
+.form-control, .form-select { min-height: 44px; }
+.form-control:focus, .form-select:focus, .btn:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 3px solid #f2a900; outline-offset: 2px; box-shadow: none;
+}
+
+/* Lien d'évitement pour le clavier et les lecteurs d'écran */
+.skip-link { position: absolute; left: -999px; top: 0; background: #fff; color: #000; padding: .75rem 1rem; z-index: 2000; }
+.skip-link:focus { left: 0; }
+
+/* Cartes et tableaux */
+.card { border: 1px solid #dde3e0; border-radius: .6rem; box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }
+.table > thead th { background: #e9efed; white-space: nowrap; }
+.sort-link { color: inherit; text-decoration: none; display: inline-block; min-height: 24px; }
+.sort-link:hover { text-decoration: underline; }
+.breadcrumb { margin-bottom: 1rem; }
+.hero-text { max-width: 40rem; }
+
+/* Indicateurs du tableau de bord */
+.kpi-label { color: var(--shop-muted); font-size: .9rem; }
+.kpi-value { font-size: 1.6rem; font-weight: 700; color: var(--shop-primary); }
+
+/* Graphique SVG */
+.chart { width: 100%; height: auto; }
+.chart-grid { stroke: #d5dcd9; stroke-width: 1; }
+.chart-axis { fill: #52606d; font-size: 11px; }
+.chart-line { fill: none; stroke: #0b5d57; stroke-width: 2.5; stroke-linejoin: round; }
+.chart-area { fill: #0b5d57; fill-opacity: .12; }
+.chart-dot { fill: #fff; stroke: #0b5d57; stroke-width: 2; }
+
+/* Téléphone : les boutons d'action passent à la ligne, les tableaux défilent horizontalement */
+@media (max-width: 575.98px) {
+  h1.h3 { font-size: 1.35rem; }
+  .kpi-value { font-size: 1.25rem; }
+  .table td.text-nowrap { white-space: normal !important; }
+  .table td .btn { margin-bottom: .25rem; }
+}
+
+/* Respect de la préférence « réduire les animations » */
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

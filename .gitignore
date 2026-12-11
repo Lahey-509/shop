@@ -1,6 +1,14 @@
-composer.phar
-/vendor/
+# Dépendances Composer (réinstallées avec `composer install`)
+vendor/
 
-# Commit your application's lock file https://getcomposer.org/doc/01-basic-usage.md#commit-your-composer-lock-file-to-version-control
-# You may choose to ignore a library lock file http://getcomposer.org/doc/02-libraries.md#lock-file
-# composer.lock
+# Base SQLite générée par `php database/init.php` (on versionne les scripts, pas la base)
+storage/*.sqlite
+storage/*.sqlite-journal
+storage/logs/*.log
+
+# Éditeurs / système
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

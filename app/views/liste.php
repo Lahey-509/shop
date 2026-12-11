@@ -1,1 +1,0 @@
-<h1><?= $titre ?></h1><div class="table-responsive"><table class="table"><?php if ($lignes): ?><tr><?php foreach (array_keys($lignes[0]) as $k) echo '<th>'.e($k); ?></tr><?php foreach ($lignes as $l): ?><tr><?php foreach ($l as $v) echo '<td>'.e($v); ?></tr><?php endforeach; endif ?></table></div>
