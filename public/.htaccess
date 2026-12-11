@@ -1,0 +1,9 @@
+# Réécriture d'URL : tout ce qui n'est pas un fichier réel passe par index.php (Flight).
+# Pas de RewriteBase : le projet fonctionne que l'on soit dans /shop/public/ (XAMPP) ou à la racine.
+RewriteEngine On
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^ index.php [L]
