@@ -1,0 +1,10 @@
+{
+  "name": "itu/shop",
+  "description": "Shop : application de gestion (clients, produits, commandes) - FlightPHP MVC + SQLite",
+  "type": "project",
+  "require": {
+    "php": ">=7.4",
+    "ext-pdo_sqlite": "*",
+    "flightphp/core": "^3.0"
+  }
+}
