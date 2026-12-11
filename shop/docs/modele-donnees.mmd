@@ -1,0 +1,57 @@
+erDiagram
+    USER ||--o{ ORDER : "saisit"
+    CUSTOMER ||--o{ ORDER : "passe"
+    ORDER ||--|{ ORDERLINE : "contient"
+    PRODUCT ||--o{ ORDERLINE : "est commandé dans"
+    CATEGORY ||--o{ PRODUCT : "classe"
+
+    USER {
+        int id PK
+        text nom
+        text prenom
+        text email UK
+        text telephone
+        text password_hash
+        text role "utilisateur | gestionnaire | administrateur"
+        int actif "0 ou 1"
+        text created_at
+    }
+    CUSTOMER {
+        int id PK
+        text nom
+        text prenom
+        text email "unique si non supprimé"
+        text telephone
+        text adresse
+        text created_at
+        text deleted_at "suppression logique"
+    }
+    CATEGORY {
+        int id PK
+        text nom UK
+    }
+    PRODUCT {
+        int id PK
+        int category_id FK
+        text nom
+        text description
+        int prix "Ariary, >= 0"
+        int stock ">= 0"
+        text deleted_at "suppression logique"
+    }
+    ORDER {
+        int id PK
+        int customer_id FK
+        int user_id FK
+        text statut "draft | validated | delivered | cancelled"
+        text note
+        text created_at
+        text deleted_at "suppression logique"
+    }
+    ORDERLINE {
+        int id PK
+        int order_id FK "ON DELETE CASCADE"
+        int product_id FK "ON DELETE RESTRICT"
+        int quantite "> 0"
+        int unit_price "prix copié, >= 0"
+    }
